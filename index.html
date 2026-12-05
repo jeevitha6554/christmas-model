@@ -1,0 +1,475 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Merry Christmas 2026</title>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #06150f;
+    color: white;
+    font-family: Georgia, serif;
+    overflow: hidden;
+}
+
+.hero {
+    width: 100%;
+    height: 100vh;
+    min-height: 600px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    padding: 5% 7%;
+    overflow: hidden;
+
+    background:
+    radial-gradient(circle at 75% 50%, #24543a, transparent 40%),
+    linear-gradient(120deg, #06150f, #102b1e, #06150f);
+}
+
+/* Background glow */
+
+.hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    background-image:
+    radial-gradient(#e8c778 1px, transparent 1px);
+
+    background-size: 55px 55px;
+    opacity: 0.15;
+}
+
+/* Left content */
+
+.content {
+    width: 43%;
+    z-index: 3;
+    position: relative;
+    animation: appear 1.5s ease;
+}
+
+.small-title {
+    color: #e6c478;
+    font-family: Arial, sans-serif;
+    font-size: 12px;
+    letter-spacing: 5px;
+    margin-bottom: 25px;
+}
+
+h1 {
+    font-size: clamp(50px, 6vw, 90px);
+    line-height: 1.05;
+    color: #fff4dc;
+    font-weight: 500;
+}
+
+h1 span {
+    color: #e6bd70;
+    font-style: italic;
+}
+
+.description {
+    margin-top: 25px;
+    max-width: 400px;
+    color: #d5e2d8;
+    font-family: Arial, sans-serif;
+    font-size: 15px;
+    line-height: 1.9;
+}
+
+.button {
+    margin-top: 30px;
+    padding: 15px 28px;
+    border: none;
+    border-radius: 30px;
+
+    background: linear-gradient(45deg, #a7192c, #e33d48);
+    color: white;
+
+    font-size: 13px;
+    letter-spacing: 1px;
+    cursor: pointer;
+
+    transition: .3s;
+}
+
+.button:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px #e33d4877;
+}
+
+/* Santa particle area */
+
+.santa-area {
+    position: absolute;
+    right: 2%;
+    top: 50%;
+    transform: translateY(-50%);
+
+    width: 57%;
+    height: 92%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.santa-svg {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    filter: drop-shadow(0 15px 35px #0008);
+}
+
+/* SVG particles */
+
+.dot {
+    fill: white;
+    opacity: 0;
+}
+
+/* Snow */
+
+.snow {
+    position: absolute;
+    top: -20px;
+    color: white;
+    pointer-events: none;
+    z-index: 4;
+
+    animation: snowfall linear infinite;
+}
+
+@keyframes snowfall {
+    to {
+        transform: translateY(110vh) rotate(360deg);
+    }
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateX(-40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.footer {
+    position: absolute;
+    bottom: 20px;
+    left: 0;
+    width: 100%;
+    text-align: center;
+    font-family: Arial, sans-serif;
+    font-size: 10px;
+    letter-spacing: 4px;
+    color: #c3d2c5;
+    z-index: 5;
+}
+
+/* Mobile */
+
+@media(max-width: 700px) {
+
+    body {
+        overflow: auto;
+    }
+
+    .hero {
+        height: auto;
+        min-height: 100svh;
+        flex-direction: column;
+        padding: 45px 20px 60px;
+        justify-content: flex-start;
+    }
+
+    .content {
+        width: 100%;
+        text-align: center;
+    }
+
+    h1 {
+        font-size: 55px;
+    }
+
+    .description {
+        margin: 20px auto;
+    }
+
+    .santa-area {
+        position: relative;
+        right: auto;
+        top: auto;
+        transform: none;
+
+        width: 100%;
+        height: 470px;
+        margin-top: 15px;
+    }
+
+    .footer {
+        bottom: 10px;
+        font-size: 8px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<section class="hero">
+
+    <!-- LEFT CONTENT -->
+
+    <div class="content">
+
+        <div class="small-title">
+            ✦ THE MAGIC OF CHRISTMAS ✦
+        </div>
+
+        <h1>
+            Merry<br>
+            <span>Christmas</span><br>
+            2026
+        </h1>
+
+        <p class="description">
+            May your Christmas be filled with love,
+            happiness and beautiful memories.
+            Let the magic of Christmas bring
+            endless joy into your life.
+        </p>
+
+        <button class="button" onclick="replaySanta()">
+            🎁 Celebrate Christmas
+        </button>
+
+    </div>
+
+
+    <!-- RIGHT SIDE SANTA -->
+
+    <div class="santa-area">
+
+        <svg
+            id="santaSVG"
+            class="santa-svg"
+            viewBox="0 0 500 1140"
+            preserveAspectRatio="xMidYMid meet">
+
+            <defs>
+                <mask
+                    id="particleMask"
+                    maskUnits="userSpaceOnUse"
+                    x="0" y="0"
+                    width="500" height="1140">
+
+                    <rect
+                        width="500"
+                        height="1140"
+                        fill="black"/>
+
+                    <g id="particleGroup"></g>
+
+                </mask>
+            </defs>
+
+            <!-- Original uploaded Santa photo -->
+
+            <image
+                href="imgs/santa.webp"
+                x="0"
+                y="-250"
+                width="1024"
+                height="1536"
+                preserveAspectRatio="none"
+                mask="url(#particleMask)"
+            />
+
+        </svg>
+
+    </div>
+
+
+    <div class="footer">
+        ✦ MADE WITH CHRISTMAS MAGIC ✦
+    </div>
+
+</section>
+
+
+<script>
+
+// Santa particle system
+// No Canvas used. SVG circles reveal the original image.
+
+const svgNS = "http://www.w3.org/2000/svg";
+
+const particleGroup =
+document.getElementById("particleGroup");
+
+const santaImage = new Image();
+
+santaImage.src = "imgs/santa.webp";
+
+const imageWidth = 500;
+const imageHeight = 1140;
+
+let dots = [];
+
+function createParticles() {
+
+    particleGroup.innerHTML = "";
+    dots = [];
+
+    const spacing = 8;
+
+    for(let y = 0; y < imageHeight; y += spacing) {
+
+        for(let x = 0; x < imageWidth; x += spacing) {
+
+            // Limit the dots to Santa's left-side image area.
+            // This avoids the reindeer on the right.
+
+            if(x > 485) continue;
+
+            const circle =
+            document.createElementNS(svgNS, "circle");
+
+            circle.setAttribute("cx", x);
+            circle.setAttribute("cy", y);
+            circle.setAttribute("r", "2.8");
+            circle.setAttribute("class", "dot");
+
+            particleGroup.appendChild(circle);
+
+            dots.push({
+                element: circle,
+                x: x,
+                y: y
+            });
+
+        }
+
+    }
+
+    formSanta();
+}
+
+
+// Dots join and reveal Santa
+
+function formSanta() {
+
+    if(!window.gsap) {
+        alert("Please check your internet connection.");
+        return;
+    }
+
+    gsap.killTweensOf(dots.map(d => d.element));
+
+    dots.forEach(dot => {
+
+        gsap.set(dot.element, {
+            attr: {
+                cx: gsap.utils.random(-300, 800),
+                cy: gsap.utils.random(-400, 1500),
+                r: gsap.utils.random(1, 3)
+            },
+            opacity: 0
+        });
+
+    });
+
+    const timeline = gsap.timeline();
+
+    timeline.to(dots.map(d => d.element), {
+
+        attr: {
+            cx: (index) => dots[index].x,
+            cy: (index) => dots[index].y,
+            r: 2.8
+        },
+
+        opacity: 1,
+        duration: 2.8,
+        ease: "power3.out",
+
+        stagger: {
+            each: 0.0001,
+            from: "random"
+        }
+
+    });
+
+}
+
+
+// Replay
+
+function replaySanta() {
+
+    if(!dots.length) return;
+
+    formSanta();
+
+}
+
+
+// Start only after the image loads
+
+santaImage.onload = function() {
+    createParticles();
+};
+
+santaImage.onerror = function() {
+    console.error("Santa image not found. Check imgs/santa.webp");
+};
+
+
+// Snowfall effect
+
+for(let i = 0; i < 45; i++) {
+
+    const snow = document.createElement("div");
+
+    snow.className = "snow";
+    snow.innerHTML = "❄";
+
+    snow.style.left = Math.random() * 100 + "%";
+
+    snow.style.fontSize =
+    (8 + Math.random() * 14) + "px";
+
+    snow.style.opacity =
+    0.3 + Math.random() * 0.7;
+
+    snow.style.animationDuration =
+    (6 + Math.random() * 10) + "s";
+
+    snow.style.animationDelay =
+    (-Math.random() * 10) + "s";
+
+    document.querySelector(".hero").appendChild(snow);
+
+}
+
+</script>
+
+</body>
+</html>
